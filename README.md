@@ -1,0 +1,33 @@
+# Tyler Connolly — A Chronicle of Builds
+
+My personal site, built with [Streamlit](https://streamlit.io). It's written like an old travel journal: an ink-drawn map of my own road (Austin → Fayetteville → Austin) with each project as a stop along it, plus chapters, a workshop of tools, and a "Lamplight" switch that turns the page dark for evening reading.
+
+## Run it locally
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+## Edit the words
+
+Everything you read on the page lives in `content.py`: the projects (chapters), skills, about text and links. `streamlit_app.py` is only layout and style.
+
+To add a resume, put `resume.pdf` next to `streamlit_app.py`. A "Resume (PDF)" download button replaces "Email me" automatically.
+
+## Deploy (free)
+
+1. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
+2. Click **Create app** → choose this repo, branch `main`, main file `streamlit_app.py`.
+3. Under **App URL**, pick a custom subdomain (for example `tylerconnolly.streamlit.app`) and deploy.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `streamlit_app.py` | Page layout, styles, and the hand-drawn map (inline SVG) |
+| `content.py` | All text and links |
+| `.streamlit/config.toml` | Base theme colors |
+| `requirements.txt` | Python dependencies |
+
+The theme is an homage in mood only. All artwork, the map and the writing are original.
