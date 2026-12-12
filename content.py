@@ -40,9 +40,13 @@ CHAPTERS = [
             "My part was the data and the cloud: I provisioned and ran Azure SQL, managed firewall "
             "rules and teammate access, and migrated 3 million rows from Teradata.",
             "Generated CTGAN synthetic training data so confidential client records never had to leave.",
+            "Built reporting and prediction pages in Streamlit on top of the database, using XGBoost, "
+            "Random Forest, K-Means and Isolation Forest, and wired in the Groq API for "
+            "privacy-preserving column mapping.",
             "Deployed the Streamlit app and led the final client presentation and live demo.",
         ],
-        "stack": ["Python", "PyTorch", "Streamlit", "Azure SQL", "Teradata", "CTGAN", "GitHub Actions"],
+        "stack": ["Python", "PyTorch", "XGBoost", "Streamlit", "Azure SQL", "Teradata", "CTGAN", "Groq API",
+                  "GitHub Actions"],
         # The demo at accessorialcostdetectionengine.streamlit.app asked visitors to sign in on 2026-12-12,
         # so its link is off the page. Put ("Live demo", url) back here once the app is public again.
         "links": [
@@ -53,16 +57,18 @@ CHAPTERS = [
     {
         "title": "Claude agent workflows",
         "status": "daily",
-        "when": "Personal, 2026",
+        "when": "Personal, since October 2026",
         "summary": "Agents that run on their own every morning on an always-on PC, plus a version-controlled "
         "Claude Code setup with my own skills and a read-only assistant.",
         "points": [
             "Three scheduled agents: a morning digest that triages Gmail and school Outlook and drafts "
             "replies, a job scout that scores new postings against my profile, and an AI radar that "
-            "picks the useful items from Hacker News, GitHub Trending and Hugging Face.",
+            "picks the useful items from Hacker News, GitHub Trending and Hugging Face. Each lands in "
+            "my inbox before 6 AM.",
             "One shared bash runner assembles each prompt, logs every run, and emails an alert if an "
             "agent reports FAILED, times out or forgets its status line. The last-run marker only "
-            "moves after a success, so nothing gets skipped.",
+            "moves after a success, so nothing gets skipped. Every agent has its own schedule, "
+            "timeout and allowed-tool list.",
             "Plain scripts fetch the data first, so agents reason over clean input instead of scraping. "
             "Agents leave notes for their own next run.",
             "Hermes, my Claude Code configuration in git: skills for meeting prep, lecture notes from "
@@ -102,11 +108,11 @@ CHAPTERS = [
     {
         "title": "Rhett Turn Her",
         "status": "road",
-        "when": "Godot game, fall 2026",
+        "when": "Solo Godot game, fall 2026. Playable start to finish, and still growing",
         "summary": "A first-person cyberpunk shooter. Rhett is a retired assassin with cyberware, and "
         "his signature ability, Surge, slows the world to a tenth of its speed while he keeps moving.",
         "points": [
-            "Built in Godot 4 with GDScript and Jolt physics, with Claude Code as my pair programmer. "
+            "Built alone in Godot 4 with GDScript and Jolt physics, with Claude Code as my pair programmer. "
             "Every system gets a written spec before it gets code, and locked story and design choices "
             "live in a dated decisions log.",
             "Surge runs the player on its own clock: hold the right mouse button and the world drops to "
@@ -116,10 +122,11 @@ CHAPTERS = [
             "hotel penthouse and a club.",
             "Automated gdUnit4 test suites and headless checks run from Linux; screenshots and "
             "benchmarks are captured on the Windows build with an RTX GPU.",
-            "Characters and props were made with Blender driven by scripts, plus AI image and 3D tools. "
-            "A devlog tracks every bug and decision for the documentary about how it was made.",
+            "Characters and props were made with Blender driven by scripts, character animation comes "
+            "from Mixamo, and some of the music was generated with Gemini. A devlog tracks every bug "
+            "and decision for the documentary about how it was made.",
         ],
-        "stack": ["Godot 4", "GDScript", "Jolt", "Blender", "gdUnit4", "Claude Code", "WSL"],
+        "stack": ["Godot 4", "GDScript", "Jolt", "Blender", "Mixamo", "gdUnit4", "Claude Code", "WSL"],
         "links": [("Code on GitHub", "https://github.com/TylerCannoli/Return-Game")],
         "images": [
             ("rhett-night-market.jpg", "The Night Market, in game"),
@@ -159,10 +166,12 @@ WORKSHOP = [
      "scheduled headless agents, Playwright browser automation."),
     ("Linux and infrastructure", "Debian, Rocky Linux and Ubuntu on WSL; Ansible, Molecule, OpenTofu, "
      "Podman and Docker, nftables, systemd, GitHub Actions."),
-    ("Data and ML", "Python, pandas, PyTorch, scikit-learn, CTGAN synthetic data, PostgreSQL, Grafana."),
-    ("Cloud and databases", "Microsoft Azure and Azure SQL, Teradata, Streamlit Cloud."),
+    ("Data and ML", "Python, pandas, PyTorch, scikit-learn, XGBoost, CTGAN synthetic data, PostgreSQL, "
+     "Grafana, Tableau."),
+    ("Cloud and databases", "Microsoft Azure and Azure SQL (resources, firewall rules, user access), "
+     "Teradata, Streamlit Cloud, REST and OData APIs."),
     ("Games and 3D", "Godot 4 and GDScript, shaders, Blender scripting, gdUnit4."),
-    ("Languages", "Python (main), Bash, GDScript, TypeScript, SQL."),
+    ("Languages", "Python (main), Bash, SQL, GDScript, TypeScript and JavaScript, C#."),
 ]
 
 ABOUT = [
@@ -177,7 +186,9 @@ ABOUT = [
 ]
 
 FACTS = [
-    ("Education", "B.S. Information Systems, Emerging Technologies, University of Arkansas, December 2026"),
+    ("Education", "B.S. Information Systems, Emerging Technologies, University of Arkansas, December 2026. "
+     "Study abroad in Florence, Italy, summer 2024"),
+    ("Certified", "Microsoft Excel"),
     ("Working toward", "CompTIA Security+, Azure Fundamentals (AZ-900), Anthropic Academy MCP and API courses"),
 ]
 

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tyler Connolly — Resume</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:Georgia, "Times New Roman", serif; color:#1d1a16; font-size:9pt; line-height:1.27; margin:0}
+  h1{font-size:19pt; margin:0; letter-spacing:.02em; font-weight:600}
+  .contact{margin:2pt 0 0; color:#4a4238; font-size:9.2pt}
+  h2{font-size:9.1pt; text-transform:uppercase; letter-spacing:.14em; color:#7c2f26; border-bottom:1px solid #c9b892;
+     padding-bottom:1.5pt; margin:6.5pt 0 3pt; font-weight:600}
+  p{margin:0}
+  ul{margin:1pt 0 0; padding-left:13pt}
+  li{margin:0 0 .6pt}
+  .item{margin:0 0 3pt}
+  .head{display:flex; justify-content:space-between; gap:10pt; align-items:baseline}
+  .head b{font-weight:600}
+  .head span{color:#4a4238; font-style:italic; white-space:nowrap}
+  .skills li{list-style:none; margin-left:-13pt}
+  .skills b{font-weight:600}
+</style>
+</head>
+<body>
+
+<h1>Tyler Connolly</h1>
+<p class="contact">Fayetteville, AR · open to relocation and remote · {{PHONE}}connolly.joshua.tyler@gmail.com ·
+linkedin.com/in/tyler-connolly-43baa9249 · github.com/TylerCannoli</p>
+
+<h2>Summary</h2>
+<p>Information Systems senior (B.S., December 2026) who builds AI agent systems and the infrastructure under them.
+Hands-on with Claude agents that run unattended on a schedule, SQL against production-scale cloud databases, Python
+automation and REST API integrations, and Linux hardening with Ansible. Looking for AI engineering, forward deployed
+engineering or infrastructure roles starting January 2027.</p>
+
+<h2>Technical Skills</h2>
+<ul class="skills">
+  <li><b>AI and agents:</b> Anthropic Claude API and Claude Code (skills, subagents, tool allowlists), Model Context Protocol, scheduled headless agents, Playwright browser automation, Groq API</li>
+  <li><b>Linux and infrastructure:</b> Debian, Rocky Linux and Ubuntu on WSL; Ansible, Molecule, OpenTofu, Podman and Docker, nftables, systemd, GitHub Actions, Windows Task Scheduler</li>
+  <li><b>Data and cloud:</b> SQL (joins, aggregation, reporting queries), Azure SQL, Azure resource and firewall rule administration, Teradata migration, PostgreSQL, Grafana, Tableau, Excel</li>
+  <li><b>Languages:</b> Python (primary), Bash, SQL, GDScript, TypeScript and JavaScript, C# and ASP.NET Core</li>
+  <li><b>Also used:</b> REST and OData APIs (a live ERPsim dashboard), Streamlit, SAP S/4HANA configuration (FI, MM, SD), Godot 4, Blender scripting, Next.js, Supabase, Git and GitHub; least-privilege and read-only access design</li>
+</ul>
+
+<h2>Projects</h2>
+
+<div class="item">
+  <div class="head"><b>Scheduled Claude agents</b><span>Personal project, October 2026 to present</span></div>
+  <ul>
+    <li>Built three unattended agents that Windows Task Scheduler starts daily on an always-on PC: an email digest, a job-posting scorer and a technology briefing, each delivered by email before 6 AM.</li>
+    <li>Wrote one shared runner that builds each prompt, logs every run and emails an alert when an agent fails, times out or reports no status. Each agent has its own schedule, timeout and allowed-tool list.</li>
+    <li>Designed a companion assistant with a read-only tool allowlist, so it can draft but cannot send, delete or change records.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="head"><b>P.A.C.E. (Predictive Accessorial Cost Engine)</b><span>Senior capstone, University of Arkansas, 2026</span></div>
+  <ul>
+    <li>Administered the team's Azure SQL environment: resource setup, firewall rules and database access for each teammate.</li>
+    <li>Migrated about 3 million rows from Teradata into Azure SQL and generated synthetic data (CTGAN) so the team could work without exposing source records.</li>
+    <li>Built reporting and prediction pages in Python and Streamlit on top of the database (XGBoost, Random Forest, K-Means, Isolation Forest) and deployed them to Streamlit Cloud.</li>
+    <li>Integrated the Groq API for privacy-preserving column mapping, and led the final presentation.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="head"><b>Linux platform lab (iac-platform-lab)</b><span>Personal project, ongoing</span></div>
+  <ul>
+    <li>Wrote an Ansible baseline role that hardens Debian 13 and Rocky Linux 9 (SSH limits, a default-drop nftables firewall, auditd rules, automatic security updates), with Molecule tests that prove it converges and is idempotent.</li>
+    <li>Built rootless Podman images on pinned and latest tracks, a PostgreSQL and Grafana pipeline started by one script, and OpenTofu configuration for Proxmox, checked in GitHub Actions.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="head"><b>Rhett Turn Her</b><span>Solo game project, Godot 4, Fall 2026</span></div>
+  <ul>
+    <li>Built a playable first-person shooter alone, directing Claude Code through 126 commits: a written spec before each system, a dated decisions log and automated gdUnit4 tests.</li>
+    <li>Designed its time-slow ability, where the world drops to a tenth of its speed while the player keeps moving. Models are Python scripts run in Blender; character animation comes from Mixamo.</li>
+  </ul>
+</div>
+
+<h2>Work Experience</h2>
+
+<div class="item">
+  <div class="head"><b>Kohl's, Fayetteville, AR · Associate</b><span>July 2026 to present</span></div>
+  <ul>
+    <li>Fulfill online customer orders, unload delivery trucks and help customers on the sales floor.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="head"><b>Dillard's, Fayetteville, AR · Receiving Associate</b><span>January 2024 to May 2024</span></div>
+  <ul>
+    <li>Received and routed incoming inventory across the store; approached for promotion to sales by several departments.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="head"><b>Nordstrom Rack, Austin, TX · Associate and Cashier</b><span>December 2021 to May 2022</span></div>
+  <ul>
+    <li>Followed controlled cash-handling procedures exactly (register counts, loss-prevention sign-off, night deposits); four hires were made on my recommendation.</li>
+  </ul>
+</div>
+
+<h2>Education and Certifications</h2>
+<div class="item">
+  <div class="head"><b>University of Arkansas, Sam M. Walton College of Business</b><span>Fayetteville, AR</span></div>
+  <ul>
+    <li>B.S. in Information Systems, Emerging Technologies concentration, expected December 2026. Study abroad: Florence, Italy, Summer 2024.</li>
+    <li>Certifications: CompTIA Security+ (in progress), Microsoft Excel.</li>
+  </ul>
+</div>
+
+</body>
+</html>

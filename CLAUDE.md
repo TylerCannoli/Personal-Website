@@ -15,6 +15,7 @@ Audience: hiring managers for AI engineering, forward deployed engineering and i
 | `assets/` | Game screenshots shown as "plates" under a chapter (JPEG, ≤1200 px wide), and `rhett-sizzle.mp4`, the 85-second reel (720p, 27 MB) shown under the game's plates. |
 | `.streamlit/config.toml` | Base theme (parchment colors) and headless server setting. |
 | `requirements.txt` | `streamlit>=1.40`. Built and tested on Streamlit 1.68. |
+| `resume.pdf` | The public one-page resume behind the "Resume (PDF)" button. Built from `tools/resume.html` with `python tools/build_resume.py`. |
 | `tools/screenshot.py` | Playwright check: desktop, phone and Lamplight screenshots plus page errors. |
 | `docs/reference/` | Screenshots of the approved design (parchment, Lamplight, mobile) and the game screenshot sheet. **Match these.** |
 | `docs/SOURCES.md` | Where every fact on the page came from. Check it before changing a claim. |
@@ -85,19 +86,20 @@ Colors are CSS variables. `PARCHMENT` and `LAMPLIGHT` in `streamlit_app.py` each
 1. **P.A.C.E., the Predictive Accessorial Cost Engine** (Finished). A team capstone. Tyler's own credit is the Azure SQL setup, firewall rules and access, the 3M-row Teradata migration, CTGAN synthetic data, the Streamlit deploy, and leading the client demo. The model description (an FT-Transformer plus live FMCSA, FRED, EIA and weather data) comes from the team README, so don't claim the model as Tyler's solo work. Links: the team repo only. The live demo (accessorialcostdetectionengine.streamlit.app) asked visitors to sign in when checked on 2026-12-12, so its link was taken off the page; put it back in `content.py` if the app is made public again.
 2. **Claude agent workflows** (Runs every day). Covers the `agent-workflows` repo (morning-digest, job-scout and ai-radar on Windows Task Scheduler, the shared `run-agent.sh` runner, STATUS lines, failure-alert emails) and `hermes` (Claude Code config, four skills, a read-only subagent). **Both repos are private and stay private (Tyler's call, 2026-12-12), so there are no links.** A drawing of one morning run (`runner_svg()` in `streamlit_app.py`, labels in `content.RUNNER_*`) stands in for them.
 3. **Linux, learned by building** (On the road; the repo README says work in progress). Covers `iac-platform-lab`: the Ansible baseline role for Debian 13 and Rocky 9 (SSH, nftables, auditd, auto-updates, a rootless-container service user), Molecule tests, pinned and latest chip-design tool tracks in rootless Podman, the Postgres and Grafana pipeline, OpenTofu for Proxmox, plus everyday WSL Ubuntu work.
-4. **Rhett Turn Her** (On the road; ask Tyler whether it's finished). The Godot 4 cyberpunk FPS in the `Return-Game` repo, with three plates and the sizzle reel (a chapter's `video` entry in `content.py`). Surge facts (world at ~0.1×, the player near full speed, a ~4 s meter that kills refill, right mouse button) come from the repo's `DECISIONS.md` #2, #20 and #23.
+4. **Rhett Turn Her** (On the road: still being worked on, but playable start to finish; built solo). The Godot 4 cyberpunk FPS in the `Return-Game` repo, with three plates and the sizzle reel (a chapter's `video` entry in `content.py`). Surge facts (world at ~0.1×, the player near full speed, a ~4 s meter that kills refill, right mouse button) come from the repo's `DECISIONS.md` #2, #20 and #23.
 
 Deliberately left out (Tyler's call, 2026-12-12): SAP S/4HANA, Job Bunny, the mystery-game capstone, the Kohl's job line. Don't bring them back without asking.
 
 ## Contact details on the page
-Email `connolly.joshua.tyler@gmail.com`, GitHub `TylerCannoli`, LinkedIn `tyler-connolly-43baa9249`. **Never put his phone number on the site.** It's public.
+Email `connolly.joshua.tyler@gmail.com`, GitHub `TylerCannoli`, LinkedIn `tyler-connolly-43baa9249`. **Never put his phone number on the site.** It's public. That includes `resume.pdf`: the public copy has no phone number, and `build_resume.py --phone` makes a private copy outside the repo.
 
 ## Deploy
 Streamlit Community Cloud: share.streamlit.io → Create app → repo `TylerCannoli/personal-website`, branch `main`, file `streamlit_app.py` → choose a custom subdomain. It redeploys on every push to `main`.
 
 ## Open items
-- [ ] Add `resume.pdf`.
-- [ ] Confirm the Rhett Turn Her status (On the road or Finished). The video is done: the sizzle reel is on the page.
+- [x] `resume.pdf` added (2026-12-12). It is built from `tools/resume.html` by `tools/build_resume.py`; edit the HTML, rebuild, and keep it to one page.
+- [x] Rhett Turn Her stays "On the road": Tyler says it is still being worked on but fully working (2026-12-12). The sizzle reel is on the page.
+- [ ] Location: the resume Tyler pasted on 2026-12-12 said "relocating to Dallas, TX", while the site's route and About text say Austin. The resume on the site says only "open to relocation and remote". Ask Tyler which is right before touching the map.
 - [x] `agent-workflows` and `hermes` stay private (2026-12-12).
 - [ ] P.A.C.E. live demo: make the Streamlit app public again, then restore its link.
 - [ ] Deploy to Streamlit Cloud and add the live URL to the README.
