@@ -2,6 +2,8 @@
 
 My personal site, built with [Streamlit](https://streamlit.io). It's written like an old travel journal: an ink-drawn map of my own road (Austin → Fayetteville → Austin) with each project as a stop along it (P.A.C.E., my Claude agent workflows, my Linux infrastructure lab and the Rhett Turn Her game), plus chapters, a workshop of tools, and a "Lamplight" switch that turns the page dark for evening reading.
 
+**Live site:** https://tylercannoli-personal-website-streamlit-app-jafhsa.streamlit.app/
+
 ## Run it locally
 
 ```bash

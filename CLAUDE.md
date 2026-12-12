@@ -94,7 +94,7 @@ Deliberately left out (Tyler's call, 2026-12-12): SAP S/4HANA, Job Bunny, the my
 Email `connolly.joshua.tyler@gmail.com`, GitHub `TylerCannoli`, LinkedIn `tyler-connolly-43baa9249`. **Never put his phone number on the site.** It's public. That includes `resume.pdf`: the public copy has no phone number, and `build_resume.py --phone` makes a private copy outside the repo.
 
 ## Deploy
-Streamlit Community Cloud: share.streamlit.io → Create app → repo `TylerCannoli/personal-website`, branch `main`, file `streamlit_app.py` → choose a custom subdomain. It redeploys on every push to `main`.
+Streamlit Community Cloud: share.streamlit.io → Create app → repo `TylerCannoli/personal-website`, branch `main`, file `streamlit_app.py` → choose a custom subdomain. It redeploys on every push to `main`. Live at https://tylercannoli-personal-website-streamlit-app-jafhsa.streamlit.app/ . A plain `curl` of a Streamlit app gets a 303 to a login path even when the app is public; check with a real browser (Playwright) instead.
 
 ## Open items
 - [x] `resume.pdf` added (2026-12-12). It is built from `tools/resume.html` by `tools/build_resume.py`; edit the HTML, rebuild, and keep it to one page.
@@ -102,7 +102,7 @@ Streamlit Community Cloud: share.streamlit.io → Create app → repo `TylerCann
 - [ ] Location: the resume Tyler pasted on 2026-12-12 said "relocating to Dallas, TX", while the site's route and About text say Austin. The resume on the site says only "open to relocation and remote". Ask Tyler which is right before touching the map.
 - [x] `agent-workflows` and `hermes` stay private (2026-12-12).
 - [ ] P.A.C.E. live demo: make the Streamlit app public again, then restore its link.
-- [ ] Deploy to Streamlit Cloud and add the live URL to the README.
+- [x] Deployed to Streamlit Cloud on 2026-12-12: https://tylercannoli-personal-website-streamlit-app-jafhsa.streamlit.app/ (checked signed out: it loads with no errors). The address is the auto-generated one; a shorter custom subdomain can be set in the app settings on share.streamlit.io.
 - [x] A diagram for the agent runner (2026-12-12).
 - [ ] Optional: a P.A.C.E. dashboard screenshot as a plate (needs the demo to be reachable, or a screenshot from Tyler).
 
