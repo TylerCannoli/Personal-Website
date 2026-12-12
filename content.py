@@ -6,124 +6,161 @@ KICKER = "A chronicle of builds"
 ROUTE = "Austin → Fayetteville → Austin. There, and back again."
 
 NOW = (
-    "Shipping Job Bunny v1 and finishing an AI-built game for my December capstone. "
-    "Graduating December 2026, open to roles starting January."
+    "Graduating from the University of Arkansas in December 2026 and open to AI engineering, "
+    "forward deployed and infrastructure roles starting January."
 )
 
-LEAD = "I build AI agents that actually ship, and the data systems they run on."
+LEAD = "I build things with AI agents, then make them run on their own."
 SUB = (
-    "Multi-agent applications on the Claude API, Azure data infrastructure, machine learning "
-    "models and SAP S/4HANA configuration. Information Systems at the University of Arkansas, "
-    "looking for AI engineering and forward deployed engineering work."
+    "A first-person shooter built with Claude Code, a freight risk model on Azure, agents that work "
+    "my inbox before I wake up, and the Linux underneath all of it."
 )
 
 PROOF = [
-    ("3,000,000 rows", "migrated from Teradata to Azure SQL"),
-    ("Orchestrator + workers", "Claude Opus directing Sonnet agents over MCP"),
-    ("FI · MM · SD", "SAP S/4HANA configured across four company codes"),
+    ("Godot 4 · GDScript", "a cyberpunk shooter with a custom time-slow ability"),
+    ("3,000,000 rows", "moved from Teradata into Azure SQL for P.A.C.E."),
+    ("3 agents, every morning", "scheduled Claude Code runs with logs and failure alerts"),
+    ("Debian 13 + Rocky 9", "hardened by an Ansible role, tested with Molecule"),
 ]
 
-# status: "done" | "road" | "course"
+# status: "done" | "road" | "daily"
+# images: (file in assets/, caption) pairs, shown as plates under the chapter
 CHAPTERS = [
     {
         "title": "P.A.C.E. — Predictive Accessorial Cost Engine",
         "status": "done",
-        "when": "Capstone, 2026",
-        "summary": "Freight logistics analytics platform that predicts accessorial shipping costs. "
-        "I owned the models' data and the whole Azure side.",
+        "when": "Team capstone, 2026",
+        "summary": "Predicts the risk and type of an accessorial charge for a freight shipment before "
+        "it's dispatched, so logistics teams stop paying for costs they could have seen coming.",
         "points": [
-            "XGBoost and Random Forest regression to forecast accessorial costs; K-Means for shipment "
-            "segmentation; Isolation Forest for anomaly detection.",
-            "Provisioned and ran Azure SQL, firewall rules, resource groups and teammate access for a "
-            "four-person team.",
-            "Migrated 3 million rows from Teradata and generated CTGAN synthetic training data so "
-            "confidential records never left the client.",
-            "Added an LLM (Groq API) step that maps incoming columns to the schema without sending raw data out.",
-            "Deployed to Streamlit Cloud; led the final client presentation and live demo.",
+            "Give it a USDOT number or a batch of shipments and it returns a risk score, a predicted "
+            "charge type (detention, safety surcharge, compliance fee and more) and a risk label.",
+            "The team's model is an FT-Transformer for tabular data, enriched with live FMCSA carrier "
+            "data, federal freight indicators, diesel prices and weather.",
+            "My part was the data and the cloud: I provisioned and ran Azure SQL, managed firewall "
+            "rules and teammate access, and migrated 3 million rows from Teradata.",
+            "Generated CTGAN synthetic training data so confidential client records never had to leave.",
+            "Deployed the Streamlit app and led the final client presentation and live demo.",
         ],
-        "stack": ["Python", "Streamlit", "Azure SQL", "XGBoost", "scikit-learn", "CTGAN", "Groq API"],
-        "links": [("Code on GitHub", "https://github.com/TylerCannoli/Accessorial_Cost_Detection_Engine")],
+        "stack": ["Python", "PyTorch", "Streamlit", "Azure SQL", "Teradata", "CTGAN", "GitHub Actions"],
+        "links": [
+            ("Live demo", "https://accessorialcostdetectionengine.streamlit.app"),
+            ("Team repo", "https://github.com/Spring-ISYS-2026-Alpha-Team/Accessorial_Cost_Detection_Engine"),
+        ],
+        "images": [],
     },
     {
-        "title": "Job Bunny",
-        "status": "road",
+        "title": "Claude agent workflows",
+        "status": "daily",
         "when": "Personal, 2026",
-        "summary": "Desktop AI companion that finds and verifies job listings and drafts application "
-        "answers. A Claude Opus orchestrator hands work to Sonnet agents.",
+        "summary": "Agents that run on their own every morning on an always-on PC, plus a version-controlled "
+        "Claude Code setup with my own skills and a read-only assistant.",
         "points": [
-            "Tauri + React + TypeScript desktop app with a SQLite store and a TypeScript backend.",
-            "Orchestrator/worker pattern: Opus plans and verifies, Sonnet workers scrape, check and draft.",
-            "Tools exposed over the Model Context Protocol so other AI clients can call them.",
-            "Treats every job posting as untrusted input: scraped content is isolated, tools get "
-            "least-privilege permissions, and nothing is submitted without a human clicking approve.",
+            "Three scheduled agents: a morning digest that triages Gmail and school Outlook and drafts "
+            "replies, a job scout that scores new postings against my profile, and an AI radar that "
+            "picks the useful items from Hacker News, GitHub Trending and Hugging Face.",
+            "One shared bash runner assembles each prompt, logs every run, and emails an alert if an "
+            "agent reports FAILED, times out or forgets its status line. The last-run marker only "
+            "moves after a success, so nothing gets skipped.",
+            "Plain scripts fetch the data first, so agents reason over clean input instead of scraping. "
+            "Agents leave notes for their own next run.",
+            "Hermes, my Claude Code configuration in git: skills for meeting prep, lecture notes from "
+            "captions, a \"what did I miss\" catch-up and Blackboard deadlines, plus a subagent whose "
+            "tool allowlist is reads only, so it can draft but never send.",
+            "Safety rules ship with every prompt: no secrets in the repo, no destructive commands, and "
+            "nothing goes out in my name without a manual approval step.",
         ],
-        "stack": ["Tauri", "React", "TypeScript", "SQLite", "Claude API", "MCP"],
-        "links": [("Code on GitHub", "https://github.com/TylerCannoli/Job-bunny")],
+        "stack": ["Claude Code", "Bash", "Node.js", "Python", "Playwright MCP", "Task Scheduler", "MCP"],
+        "links": [],  # both repos are private; add links here if you make them public
+        "images": [],
     },
     {
-        "title": "An AI-produced 3D mystery game",
+        "title": "Linux, learned by building",
         "status": "road",
-        "when": "Capstone, 2026",
-        "summary": "An investigative mystery in a plague-struck Mediterranean city, built by a pipeline "
-        "of Claude agents acting as developer, art director and storyboarder. Documented as a film.",
+        "when": "Ongoing",
+        "summary": "Everything above runs on Linux. This is the platform work I practiced along the way, "
+        "collected in iac-platform-lab: a small, tested on-prem infrastructure platform.",
         "points": [
-            "An orchestrator model directs agents that write code, generate assets and storyboard "
-            "scenes inside a game engine; I act as producer and co-writer.",
-            "Scope: four in-game days, twelve locations, twenty named characters.",
-            "The deliverable is a documentary on the production process, presented to faculty as a "
-            "model for AI-run creative production.",
+            "An Ansible baseline role that hardens Debian 13 and Rocky Linux 9: SSH limits and a login "
+            "banner, an nftables firewall that drops by default, auditd rules, automatic security "
+            "updates and a service account for rootless containers.",
+            "Molecule tests prove the role converges, is idempotent (a second run changes nothing) and "
+            "actually passes its checks, plus a Python compliance checker that reports per distro.",
+            "Pinned and latest update tracks for open-source chip-design tools, built as rootless Podman "
+            "images and compared against known-good results, with GitHub issues opened on regressions.",
+            "A PostgreSQL and Grafana pipeline started with one script under Docker or Podman, with "
+            "random passwords generated on first run and dashboards verified through Grafana's API.",
+            "OpenTofu for Proxmox provisioning, and day-to-day work in WSL Ubuntu: bash with set -euo "
+            "pipefail, cron and scheduled tasks, tmux, systemctl and journalctl, SSH keys over passwords.",
         ],
-        "stack": ["Game engine", "Claude agents", "AI asset tools"],
-        "links": [],
+        "stack": ["Ansible", "Molecule", "nftables", "Podman", "OpenTofu", "PostgreSQL", "Grafana", "Bash"],
+        "links": [("iac-platform-lab on GitHub", "https://github.com/TylerCannoli/iac-platform-lab")],
+        "images": [],
     },
     {
-        "title": "SAP S/4HANA business process integration",
-        "status": "course",
-        "when": "ERP course, 2026",
-        "summary": "Configured Financial Accounting, Materials Management and Sales & Distribution for "
-        "a simulated food manufacturer across four company codes.",
+        "title": "Rhett Turn Her",
+        "status": "road",
+        "when": "Godot game, fall 2026",
+        "summary": "A first-person cyberpunk shooter. Rhett is a retired assassin with cyberware, and "
+        "his signature ability, Surge, slows the world to a tenth of its speed while he keeps moving.",
         "points": [
-            "Organizational structure, business partners, customer and vendor master data, shipping "
-            "points, reconciliation accounts.",
-            "Separately, ran data analysis and reporting for a five-person team through an ERPsim "
-            "Manufacturing simulation.",
+            "Built in Godot 4 with GDScript and Jolt physics, with Claude Code as my pair programmer. "
+            "Every system gets a written spec before it gets code, and locked story and design choices "
+            "live in a dated decisions log.",
+            "Surge runs the player on its own clock: hold the right mouse button and the world drops to "
+            "about 0.1× while Rhett moves near full speed, on a four-second meter that kills refill.",
+            "A neon wireframe look where the edge lines are real geometry, so they glow and reflect in "
+            "wet streets. Levels run from a park chase through an alley, a night market, a plaza, a "
+            "hotel penthouse and a club.",
+            "Automated gdUnit4 test suites and headless checks run from Linux; screenshots and "
+            "benchmarks are captured on the Windows build with an RTX GPU.",
+            "Characters and props were made with Blender driven by scripts, plus AI image and 3D tools. "
+            "A devlog tracks every bug and decision for the documentary about how it was made.",
         ],
-        "stack": ["SAP S/4HANA", "FI", "MM", "SD", "ERPsim"],
-        "links": [],
+        "stack": ["Godot 4", "GDScript", "Jolt", "Blender", "gdUnit4", "Claude Code", "WSL"],
+        "links": [("Code on GitHub", "https://github.com/TylerCannoli/Return-Game")],
+        "images": [
+            ("rhett-night-market.jpg", "The Night Market, in game"),
+            ("rhett-club-surge.jpg", "The club"),
+            ("rhett-character.jpg", "A character test in the alley"),
+        ],
     },
 ]
 
 STATUS = {
     "done": "Finished",
     "road": "On the road",
-    "course": "Coursework",
+    "daily": "Runs every day",
 }
 
+# The map's stops, in the order they appear along the road. Keep these short.
+MAP_STOPS = ["P.A.C.E.", "agent workflows", "the Linux lab", "Rhett Turn Her"]
+
 WORKSHOP = [
-    ("AI and agents", "Claude API, Claude Code, orchestrator/worker multi-agent design, Model Context "
-     "Protocol, Skyvern browser automation, Groq API, prompt and skill authoring."),
-    ("Languages", "Python (main), TypeScript, JavaScript, SQL, C#."),
-    ("Data and ML", "XGBoost, Random Forest, K-Means, Isolation Forest, CTGAN synthetic data, pandas."),
-    ("Cloud and databases", "Microsoft Azure, Azure SQL, Supabase/Postgres, SQLite, Teradata, Streamlit Cloud."),
-    ("Web and apps", "Next.js, React, Tailwind, Tauri, ASP.NET Core, Streamlit, Three.js."),
-    ("Enterprise", "SAP S/4HANA FI, MM and SD configuration; ERPsim."),
+    ("AI and agents", "Claude API and Claude Code, skills and subagents, Model Context Protocol, "
+     "scheduled headless agents, Playwright browser automation."),
+    ("Linux and infrastructure", "Debian, Rocky Linux and Ubuntu on WSL; Ansible, Molecule, OpenTofu, "
+     "Podman and Docker, nftables, systemd, GitHub Actions."),
+    ("Data and ML", "Python, pandas, PyTorch, scikit-learn, CTGAN synthetic data, PostgreSQL, Grafana."),
+    ("Cloud and databases", "Microsoft Azure and Azure SQL, Teradata, Streamlit Cloud."),
+    ("Games and 3D", "Godot 4 and GDScript, shaders, Blender scripting, gdUnit4."),
+    ("Languages", "Python (main), Bash, GDScript, TypeScript, SQL."),
 ]
 
 ABOUT = [
     "I'm finishing a B.S. in Information Systems at the University of Arkansas's Walton College, "
-    "with a concentration in emerging technologies. Most of what I've learned that matters, I learned "
-    "by building: a freight analytics platform on Azure, agent systems on the Claude API, and an SAP "
-    "configuration from an empty client.",
-    "I like working at the seam between a messy real system and a new tool, which is why forward "
-    "deployed and AI engineering roles are the target. Outside work I build PCs, print and fly drone "
-    "frames, and write.",
+    "with a concentration in emerging technologies. Most of what I know, I learned by building it "
+    "with an AI agent beside me and then making it hold up: tests, logs, rollbacks, and rules about "
+    "what an agent may never do on its own.",
+    "I like working at the seam between a messy real system and a new tool, which is why AI "
+    "engineering, forward deployed and infrastructure roles are the target. Outside work I build "
+    "PCs, print and fly drone frames, and write.",
     "Based in Fayetteville, AR until December; Austin, TX after. Open to relocation and remote.",
 ]
 
 FACTS = [
     ("Education", "B.S. Information Systems, Emerging Technologies, University of Arkansas, December 2026"),
-    ("Working toward", "Azure Fundamentals (AZ-900), Anthropic Academy MCP and API courses, CompTIA Security+"),
-    ("Currently", "Sales associate at Kohl's while finishing the degree"),
+    ("Working toward", "CompTIA Security+, Azure Fundamentals (AZ-900), Anthropic Academy MCP and API courses"),
 ]
 
 EMAIL = "connolly.joshua.tyler@gmail.com"

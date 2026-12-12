@@ -1,6 +1,6 @@
 # Tyler Connolly — A Chronicle of Builds
 
-My personal site, built with [Streamlit](https://streamlit.io). It's written like an old travel journal: an ink-drawn map of my own road (Austin → Fayetteville → Austin) with each project as a stop along it, plus chapters, a workshop of tools, and a "Lamplight" switch that turns the page dark for evening reading.
+My personal site, built with [Streamlit](https://streamlit.io). It's written like an old travel journal: an ink-drawn map of my own road (Austin → Fayetteville → Austin) with each project as a stop along it (P.A.C.E., my Claude agent workflows, my Linux infrastructure lab and the Rhett Turn Her game), plus chapters, a workshop of tools, and a "Lamplight" switch that turns the page dark for evening reading.
 
 ## Run it locally
 
@@ -11,7 +11,7 @@ streamlit run streamlit_app.py
 
 ## Edit the words
 
-Everything you read on the page lives in `content.py`: the projects (chapters), skills, about text and links. `streamlit_app.py` is only layout and style.
+Everything you read on the page lives in `content.py`: the projects (chapters), the stops on the map, skills, about text and links. To show screenshots under a chapter, put them in `assets/` and list them in that chapter's `images`. `streamlit_app.py` is only layout and style.
 
 To add a resume, put `resume.pdf` next to `streamlit_app.py`. A "Resume (PDF)" download button replaces "Email me" automatically.
 
@@ -26,7 +26,8 @@ To add a resume, put `resume.pdf` next to `streamlit_app.py`. A "Resume (PDF)" d
 | File | What it is |
 |---|---|
 | `streamlit_app.py` | Page layout, styles, and the hand-drawn map (inline SVG) |
-| `content.py` | All text and links |
+| `content.py` | All text, links and map stops |
+| `assets/` | Game screenshots shown as plates under a chapter |
 | `.streamlit/config.toml` | Base theme colors |
 | `requirements.txt` | Python dependencies |
 

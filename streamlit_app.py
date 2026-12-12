@@ -62,7 +62,7 @@ a:hover{border-bottom-color:var(--gold)}
 .stApp p.lead{font-family:"EB Garamond", serif; font-size:clamp(1.6rem, 3.6vw, 2.15rem) !important; line-height:1.22 !important; margin:0; font-weight:500}
 .stApp p.lead::first-letter{font-family:Cinzel, serif; font-size:1.6em; line-height:1; color:var(--red); margin-right:.04em}
 .stApp p.sub{color:var(--faded) !important; margin:1rem 0 0 !important; clear:both}
-.stApp ul.proof{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:1.6rem 0 0; padding:0 !important; list-style:none}
+.stApp ul.proof{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin:1.6rem 0 0; padding:0 !important; list-style:none}
 .proof li{font-size:1rem !important; color:var(--faded); line-height:1.4 !important; border-top:1px solid var(--rule); padding-top:.6rem}
 .proof b{display:block; color:var(--ink); font-family:Cinzel, serif; font-weight:600; font-size:.95rem; letter-spacing:.02em}
 
@@ -98,6 +98,7 @@ h2.part span{color:var(--red); margin-right:.5rem}
 .chapter span.status::before{content:"\\25C6"; margin-right:.4rem}
 .stApp .chapter span.status.done{color:var(--green)}
 .stApp .chapter span.status.road{color:var(--red)}
+.stApp .chapter span.status.daily{color:var(--gold)}
 .chapter h3{font-family:"EB Garamond", serif; font-weight:600; font-size:1.55rem; line-height:1.2; margin:.25rem 0 .3rem; color:var(--ink)}
 .stApp .chapter p{margin:0 !important; color:var(--faded) !important}
 .stApp .chapter span.when{font-style:italic; font-size:1rem}
@@ -111,6 +112,8 @@ h2.part span{color:var(--red); margin-right:.5rem}
 [data-testid="stExpander"] summary svg{color:var(--green) !important}
 [data-testid="stExpanderDetails"]{padding:0 0 .6rem !important}
 
+[data-testid="stImage"] img{border:1px solid var(--rule); padding:5px; background:var(--page-2); border-radius:2px}
+[data-testid="stImageCaption"], [data-testid="caption"]{font-family:"EB Garamond", serif !important; font-style:italic; color:var(--faded) !important; font-size:.95rem !important; text-align:center}
 .ledger{display:grid; grid-template-columns:1fr 1fr; gap:0 36px}
 .ledger div{border-top:1px solid var(--rule); padding:.8rem 0 .9rem}
 .ledger h4{font-family:Cinzel, serif; font-weight:600; font-size:.92rem; letter-spacing:.06em; margin:0 0 .25rem; color:var(--ink)}
@@ -197,13 +200,13 @@ MAP_SVG = """
 
   <!-- waystations -->
   <circle class="dot" cx="290" cy="195" r="5"/>
-  <text class="small" x="226" y="178">SAP S/4HANA</text>
+  <text class="small" x="226" y="178">{s0}</text>
   <circle class="dot" cx="470" cy="172" r="5"/>
-  <text class="small" x="484" y="184">P.A.C.E.</text>
+  <text class="small" x="484" y="184">{s1}</text>
   <circle class="dot" cx="560" cy="112" r="5"/>
-  <text class="small" x="470" y="100">the mystery game</text>
-  <circle class="dot" cx="704" cy="140" r="5"/>
-  <text class="small" x="716" y="145">Job Bunny</text>
+  <text class="small" x="476" y="100">{s2}</text>
+  <circle class="dot" cx="698" cy="128" r="5"/>
+  <text class="small" x="692" y="156" text-anchor="end">{s3}</text>
 
   <text class="small" x="462" y="292">the road home, and what comes next</text>
 </svg></div>
@@ -260,7 +263,7 @@ html(
 # I. The road so far
 svg(ORNAMENT)
 part(0, "road", "The Road So Far", "Each stop on the map is a chapter below.")
-svg(MAP_SVG)
+svg(MAP_SVG.format(**{f"s{i}": escape(t) for i, t in enumerate(c.MAP_STOPS)}))
 
 for i, ch in enumerate(c.CHAPTERS):
     stack = "".join(f"<li>{escape(s)}</li>" for s in ch["stack"])
@@ -273,6 +276,13 @@ for i, ch in enumerate(c.CHAPTERS):
         f'<ul class="stack">{stack}</ul>'
         "</div>"
     )
+    plates = [(HERE / "assets" / f, cap) for f, cap in ch.get("images", []) if (HERE / "assets" / f).exists()]
+    if plates:
+        st.image(str(plates[0][0]), caption=f"Plate {NUMERALS[i]}. {plates[0][1]}", use_container_width=True)
+        rest = plates[1:]
+        if rest:
+            for col, (f, cap) in zip(st.columns(len(rest)), rest):
+                col.image(str(f), caption=cap, use_container_width=True)
     with st.expander("Read the chapter"):
         st.markdown("\n".join(f"- {p}" for p in ch["points"]))
         if ch["links"]:
