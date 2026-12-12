@@ -90,6 +90,12 @@ h2.part span{color:var(--red); margin-right:.5rem}
 .map text{font-family:Cinzel, serif; fill:var(--ink); font-size:13px; letter-spacing:.06em}
 .map text.small{font-family:"EB Garamond", serif; font-style:italic; fill:var(--faded); font-size:13px; letter-spacing:0}
 .map .frame{stroke:var(--rule); fill:none}
+.figwrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.map .box{stroke:var(--rule); fill:var(--page-2); stroke-width:1}
+.map .arrow{stroke:var(--faded); fill:none; stroke-width:1.2}
+.map .ok{stroke:var(--green)} .map .bad{stroke:var(--red)}
+.stApp p.platecap{font-style:italic; color:var(--faded) !important; font-size:.95rem !important; text-align:center; margin:.1rem 0 .6rem !important}
+[data-testid="stVideo"] video{border:1px solid var(--rule); padding:5px; background:var(--page-2); border-radius:2px}
 
 .chapter{border-top:1px solid var(--rule); padding:1.2rem 0 .3rem}
 .chapter .row{display:flex; justify-content:space-between; gap:1rem; align-items:baseline; flex-wrap:wrap}
@@ -138,8 +144,9 @@ dl.facts dd{margin:.1rem 0 0; font-size:1.05rem; color:var(--faded) !important}
 @media (max-width:640px){
   .stApp ul.proof{grid-template-columns:1fr}
   .ledger{grid-template-columns:1fr}
-  .mapwrap .map{min-width:640px}
+  .mapwrap .map, .figwrap .map{min-width:640px}
   .mapwrap::after{content:"Swipe to see the whole map"; display:block; font-style:italic; color:var(--faded); font-size:.9rem; margin-top:-.8rem}
+  .figwrap::after{content:"Swipe to see the whole drawing"; display:block; font-style:italic; color:var(--faded); font-size:.9rem}
   .block-container{padding-left:1.1rem !important; padding-right:1.1rem !important}
 }
 """
@@ -213,6 +220,26 @@ MAP_SVG = """
 """
 
 
+def runner_svg() -> str:
+    """The agent-runner drawing for chapter II. Labels come from content.py."""
+    xs = [10, 210, 410, 610]
+    out = [f'<div class="figwrap"><svg class="map" viewBox="0 0 800 216" role="img" aria-label="{escape(c.RUNNER_LABEL)}">']
+    for i, (x, (title, note)) in enumerate(zip(xs, c.RUNNER_STEPS)):
+        out.append(f'<rect class="box" x="{x}" y="16" width="180" height="66" rx="2"/>')
+        out.append(f'<text x="{x + 90}" y="45" text-anchor="middle">{escape(title)}</text>')
+        out.append(f'<text class="small" x="{x + 90}" y="65" text-anchor="middle">{escape(note)}</text>')
+        if i:
+            out.append(f'<path class="arrow" d="M{x - 20} 49 H{x - 3} M{x - 9} 44 l6 5 l-6 5"/>')
+    out.append('<path class="arrow" d="M700 82 V112 M500 112 H700 M500 112 V136 M700 112 V136"/>')
+    out.append('<path class="arrow" d="M495 130 l5 6 l5 -6 M695 130 l5 6 l5 -6"/>')
+    for x, kind, (title, note) in zip((410, 610), ("ok", "bad"), c.RUNNER_OUTCOMES):
+        out.append(f'<rect class="box {kind}" x="{x}" y="138" width="180" height="66" rx="2"/>')
+        out.append(f'<text x="{x + 90}" y="167" text-anchor="middle">{escape(title)}</text>')
+        out.append(f'<text class="small" x="{x + 90}" y="187" text-anchor="middle">{escape(note)}</text>')
+    out.append("</svg></div>")
+    return "\n".join(out)
+
+
 def html(s: str) -> None:
     st.html(s)
 
@@ -278,11 +305,17 @@ for i, ch in enumerate(c.CHAPTERS):
     )
     plates = [(HERE / "assets" / f, cap) for f, cap in ch.get("images", []) if (HERE / "assets" / f).exists()]
     if plates:
-        st.image(str(plates[0][0]), caption=f"Plate {NUMERALS[i]}. {plates[0][1]}", use_container_width=True)
+        st.image(str(plates[0][0]), caption=f"Plate {NUMERALS[i]}. {plates[0][1]}", width="stretch")
         rest = plates[1:]
         if rest:
             for col, (f, cap) in zip(st.columns(len(rest)), rest):
-                col.image(str(f), caption=cap, use_container_width=True)
+                col.image(str(f), caption=cap, width="stretch")
+    if ch.get("video") and (HERE / "assets" / ch["video"][0]).exists():
+        st.video(str(HERE / "assets" / ch["video"][0]))
+        html(f'<p class="platecap">{escape(ch["video"][1])}</p>')
+    if ch.get("diagram") == "runner":
+        svg(runner_svg())
+        html(f'<p class="platecap">{escape(c.RUNNER_CAPTION)}</p>')
     with st.expander("Read the chapter"):
         st.markdown("\n".join(f"- {p}" for p in ch["points"]))
         if ch["links"]:
@@ -309,13 +342,13 @@ svg(ORNAMENT)
 part(3, "word", "Send Word", "Letters, ravens and pull requests all welcome.")
 html(f'<p>Write to <a href="mailto:{c.EMAIL}">{escape(c.EMAIL)}</a>.</p>')
 b1, b2, b3 = st.columns(3)
-b1.link_button("GitHub", c.GITHUB, use_container_width=True)
-b2.link_button("LinkedIn", c.LINKEDIN, use_container_width=True)
+b1.link_button("GitHub", c.GITHUB, width="stretch")
+b2.link_button("LinkedIn", c.LINKEDIN, width="stretch")
 resume = HERE / c.RESUME_FILE
 if resume.exists():
     b3.download_button("Resume (PDF)", resume.read_bytes(), file_name="Tyler-Connolly-Resume.pdf",
-                       mime="application/pdf", use_container_width=True)
+                       mime="application/pdf", width="stretch")
 else:
-    b3.link_button("Email me", f"mailto:{c.EMAIL}", use_container_width=True)
+    b3.link_button("Email me", f"mailto:{c.EMAIL}", width="stretch")
 
 html(f'<p class="colophon">Set down in Fayetteville, 2026. The road continues.</p>')

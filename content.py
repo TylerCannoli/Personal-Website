@@ -43,8 +43,9 @@ CHAPTERS = [
             "Deployed the Streamlit app and led the final client presentation and live demo.",
         ],
         "stack": ["Python", "PyTorch", "Streamlit", "Azure SQL", "Teradata", "CTGAN", "GitHub Actions"],
+        # The demo at accessorialcostdetectionengine.streamlit.app asked visitors to sign in on 2026-12-12,
+        # so its link is off the page. Put ("Live demo", url) back here once the app is public again.
         "links": [
-            ("Live demo", "https://accessorialcostdetectionengine.streamlit.app"),
             ("Team repo", "https://github.com/Spring-ISYS-2026-Alpha-Team/Accessorial_Cost_Detection_Engine"),
         ],
         "images": [],
@@ -71,8 +72,9 @@ CHAPTERS = [
             "nothing goes out in my name without a manual approval step.",
         ],
         "stack": ["Claude Code", "Bash", "Node.js", "Python", "Playwright MCP", "Task Scheduler", "MCP"],
-        "links": [],  # both repos are private; add links here if you make them public
+        "links": [],  # both repos stay private (Tyler's call, 2026-12-12); the diagram stands in for them
         "images": [],
+        "diagram": "runner",
     },
     {
         "title": "Linux, learned by building",
@@ -124,6 +126,8 @@ CHAPTERS = [
             ("rhett-club-surge.jpg", "The club"),
             ("rhett-character.jpg", "A character test in the alley"),
         ],
+        # (file in assets/, caption): a short video shown under the plates
+        "video": ("rhett-sizzle.mp4", "The reel: the game in motion and how it was built, in 85 seconds"),
     },
 ]
 
@@ -132,6 +136,20 @@ STATUS = {
     "road": "On the road",
     "daily": "Runs every day",
 }
+
+# The agent-runner diagram under chapter II: four steps left to right, then the two ways a run can end.
+RUNNER_LABEL = "How one morning run works: the scheduler starts the runner, scripts fetch the data, the agent reports a status, and a failure sends an alert"
+RUNNER_STEPS = [
+    ("Task Scheduler", "5:00, 5:20 and 5:40 AM"),
+    ("run-agent.sh", "builds the prompt, logs the run"),
+    ("Fetch scripts", "clean input before the agent"),
+    ("Claude Code", "ends with a status line"),
+]
+RUNNER_OUTCOMES = [
+    ("Status OK", "the last-run marker moves"),
+    ("Failed or silent", "an alert email goes out"),
+]
+RUNNER_CAPTION = "How one morning run works"
 
 # The map's stops, in the order they appear along the road. Keep these short.
 MAP_STOPS = ["P.A.C.E.", "agent workflows", "the Linux lab", "Rhett Turn Her"]

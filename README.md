@@ -27,7 +27,7 @@ To add a resume, put `resume.pdf` next to `streamlit_app.py`. A "Resume (PDF)" d
 |---|---|
 | `streamlit_app.py` | Page layout, styles, and the hand-drawn map (inline SVG) |
 | `content.py` | All text, links and map stops |
-| `assets/` | Game screenshots shown as plates under a chapter |
+| `assets/` | Game screenshots shown as plates under a chapter, and the game's 85-second reel |
 | `.streamlit/config.toml` | Base theme colors |
 | `requirements.txt` | Python dependencies |
 
