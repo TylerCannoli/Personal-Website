@@ -20,6 +20,8 @@ Checked 2026-12-12. Each claim on the page comes from one of these.
 - Planning chat: shared safety rules (no secrets, no destructive commands, a manual approval step before anything is sent).
 - `TylerCannoli/hermes` README: Claude Code config linked into `~/.claude/`; the skills meeting-prep, lecture-digest, catchup and blackboard; a subagent with a reads-only tool allowlist ("never sends").
 
+- Morning brief images (`assets/morning-brief-nov19.jpg`, `assets/morning-brief-dec9.jpg`): re-rendered on 2026-12-14 from Tyler's own "Morning Brief" artifacts of Nov 19 and Dec 9, 2026 (published by a scheduled Claude run at about 5:50 AM). News, fact and credits sections are as delivered; inbox and calendar items are redacted with neutral placeholder text under grey bars.
+
 ## Linux, learned by building
 - `TylerCannoli/iac-platform-lab` (public, README says work in progress):
   - `ansible/roles/baseline/`: SSH limits and a banner, an nftables default-drop firewall, auditd rules, auto-updates (`20auto-upgrades`, `dnf-automatic`), the `svc-platform` user with subuid ranges for rootless containers; `vars/Debian.yml` and `vars/RedHat.yml`.

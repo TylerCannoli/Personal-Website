@@ -316,6 +316,13 @@ for i, ch in enumerate(c.CHAPTERS):
     if ch.get("diagram") == "runner":
         svg(runner_svg())
         html(f'<p class="platecap">{escape(c.RUNNER_CAPTION)}</p>')
+    # Finished outputs, shown side by side (a chapter's "outputs" entry in content.py)
+    outputs = [(HERE / "assets" / f, cap) for f, cap in ch.get("outputs", []) if (HERE / "assets" / f).exists()]
+    if outputs:
+        for col, (f, cap) in zip(st.columns(len(outputs), gap="medium"), outputs):
+            col.image(str(f), caption=cap, width="stretch")
+        if ch.get("outputs_note"):
+            html(f'<p class="platecap">{escape(ch["outputs_note"])}</p>')
     with st.expander("Read the chapter"):
         st.markdown("\n".join(f"- {p}" for p in ch["points"]))
         if ch["links"]:

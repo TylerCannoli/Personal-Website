@@ -81,6 +81,14 @@ CHAPTERS = [
         "links": [],  # both repos stay private (Tyler's call, 2026-12-12); the diagram stands in for them
         "images": [],
         "diagram": "runner",
+        # (file in assets/, caption): finished outputs shown side by side under the diagram
+        "outputs": [
+            ("morning-brief-nov19.jpg", "Morning brief, Thursday, November 19"),
+            ("morning-brief-dec9.jpg", "Morning brief, Wednesday, December 9"),
+        ],
+        "outputs_note": "Two finished morning briefs, written and published by a scheduled Claude run before 6 AM. "
+        "Inbox and calendar items are redacted; the news, the AI fact and the credits are as delivered. "
+        "Use the expand button on an image to see it full size.",
     },
     {
         "title": "Linux, learned by building",
