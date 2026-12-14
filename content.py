@@ -194,6 +194,6 @@ FACTS = [
 
 EMAIL = "connolly.joshua.tyler@gmail.com"
 GITHUB = "https://github.com/TylerCannoli"
-LINKEDIN = "https://linkedin.com/in/tyler-connolly-43baa9249"
+LINKEDIN = "https://www.linkedin.com/in/tyler-connolly-43baa9249/"
 # Drop a resume.pdf next to streamlit_app.py and the download button appears on its own.
 RESUME_FILE = "resume.pdf"
